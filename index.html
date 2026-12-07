@@ -424,6 +424,37 @@ dl.gd dt{font-weight:500}dl.gd dd{margin:0;color:var(--ink-2)}
 @media (max-width:520px){dl.gd{grid-template-columns:minmax(0,1fr);gap:0}dl.gd dd{margin-bottom:6px}}
 table.ladder td{text-align:left;padding:4px 12px 4px 0}
 table.ladder tr.me td{color:var(--seal);font-weight:600}
+
+/* ---------- visual polish (uiv.js) ---------- */
+.sh-body .grp h4.ghead{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--ink);letter-spacing:.1em;margin:4px 0 8px;font-weight:600}
+.sh-body .grp h4.ghead::after{content:"";flex:1;height:1px;background:var(--line)}
+.gicon{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:5px;font-family:var(--f-brush);font-size:16px;font-weight:400;letter-spacing:0;color:var(--on-seal);background:var(--seal);box-shadow:inset 0 0 0 1.5px var(--seal),inset 0 0 0 2.5px var(--on-seal)}
+.gicon.c-season{background:var(--jade);box-shadow:inset 0 0 0 1.5px var(--jade),inset 0 0 0 2.5px var(--on-seal)}
+.gicon.c-train,.gicon.c-sect,.gicon.c-org{background:#3b6fb0;box-shadow:inset 0 0 0 1.5px #3b6fb0,inset 0 0 0 2.5px #fff}
+.gicon.c-work,.gicon.c-money,.gicon.c-spend{background:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold),inset 0 0 0 2.5px #fff}
+.gicon.c-fun,.gicon.c-med{background:#7a6aa8;box-shadow:inset 0 0 0 1.5px #7a6aa8,inset 0 0 0 2.5px #fff}
+.gicon.c-casino,.gicon.c-crime,.gicon.c-jail{background:#4a4a4a;box-shadow:inset 0 0 0 1.5px #4a4a4a,inset 0 0 0 2.5px #ddd}
+.sh-body .rowb[data-act] .main>span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sh-body .rowb[data-act]:not([disabled]){border-color:color-mix(in srgb,var(--ink-2) 45%,var(--line))}
+.sh-body .rowb[data-act]:not([disabled]):hover{border-color:var(--seal)}
+.blocked .rows{opacity:.45;filter:saturate(.4);pointer-events:none}
+.pending{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--gold);border-left:4px solid var(--gold);border-radius:6px;background:color-mix(in srgb,var(--gold) 10%,var(--paper))}
+.pending .btn{flex:none}
+.shopnote{font-size:12.5px;color:var(--ink-2);margin:-2px 0 10px;padding:6px 10px;border-radius:6px;background:var(--paper-2)}
+/* people: name, gender and relation stay on one line */
+.sh-body .rowb .main b .sx,.sh-body .rowb .main b>span.muted{display:inline!important;font-size:12.5px}
+.sh-body .rowb .main b>span.muted{white-space:nowrap}
+/* the seal */
+.seal.s4{writing-mode:horizontal-tb;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:1fr 1fr;direction:rtl;gap:0 2px;font-size:21px;line-height:1;padding:7px 6px;width:56px;height:56px;min-height:0}
+.seal.s4 i{font-style:normal;display:grid;place-items:center}
+/* the chronicle: good, bad and great news carry a colour bar; seasons are markers, not dots */
+#chron .ev p.good,#chron .ev p.bad,#chron .ev p.gold,.yl p.good,.yl p.bad,.yl p.gold{padding-left:9px;border-left:2px solid currentColor}
+.yl p.gold{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 12%,transparent),transparent 70%);padding-top:1px;padding-bottom:1px;border-radius:0 4px 4px 0}
+.yl p.season{display:flex;align-items:center;gap:10px;letter-spacing:.4em;font-size:12.5px;color:var(--jade);opacity:1;margin:14px 0 6px;font-style:normal}
+.yl p.season::before,.yl p.season::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
+.yl p.season::after{background:linear-gradient(90deg,var(--line),transparent)}
+#chron p.buyline{font-size:14px;color:var(--ink-2);padding:4px 9px;border-radius:5px;background:var(--paper-2)}
+.yl p.act{font-weight:600;color:var(--ink);margin-top:8px}
 </style>
 
 <header>
@@ -583,10 +614,11 @@ table.ladder tr.me td{color:var(--seal);font-weight:600}
 <script src="settings.js?v=d5e2cb14"></script>
 <script src="departed.js?v=9aad034a"></script>
 <script src="endview.js?v=754760d0"></script>
-<script src="artsui.js?v=eba424f9"></script>
+<script src="artsui.js?v=a912b7bc"></script>
 <script src="pplui.js?v=52ce9c41"></script>
 <script src="seasonsui.js?v=1575f6ea"></script>
 <script src="cards.js?v=e34a2ea3"></script>
 <script src="cardtitle.js?v=0e240e87"></script>
 <script src="invview.js?v=cc8cfc67"></script>
-<script>window.JH_VER="2026.10.28 11:04";(()=>{const g=guideHTML;guideHTML=function(){return g.apply(this,arguments)+`<p class="muted" style="margin-top:18px;font-size:12px;text-align:center">${zh()?"版本":"Version"} ${window.JH_VER}</p>`}})();</script>
+<script src="uiv.js?v=abbec5c9"></script>
+<script>window.JH_VER="2026.12.07 18:14";(()=>{const g=guideHTML;guideHTML=function(){return g.apply(this,arguments)+`<p class="muted" style="margin-top:18px;font-size:12px;text-align:center">${zh()?"版本":"Version"} ${window.JH_VER}</p>`}})();</script>
